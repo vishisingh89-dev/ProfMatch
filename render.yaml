@@ -1,7 +1,10 @@
-.env
-.streamlit/secrets.toml
-__pycache__/
-*.pyc
-.venv/
-venv/
-.DS_Store
+services:
+  - type: web
+    name: openalex-faculty-matcher
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run streamlit_app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: OPENALEX_API_KEY
+        sync: false

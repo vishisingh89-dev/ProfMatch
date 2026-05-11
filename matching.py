@@ -1,7 +1,3 @@
-[server]
-headless = true
-enableCORS = false
-enableXsrfProtection = true
+"""Compatibility wrapper for the matching helpers."""
 
-[browser]
-gatherUsageStats = false
+from app.matching import *  # noqa: F401,F403
